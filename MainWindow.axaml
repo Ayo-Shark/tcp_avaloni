@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="TcpAvalonia.MainWindow"
+        Title="TcpAvalonia">
+	<Grid ShowGridLines="False" RowDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*">
+		<ListBox
+			Grid.Column="1"
+			Grid.Row="1"
+			Grid.ColumnSpan="3"
+			Grid.RowSpan="7"
+			BorderBrush="Gray"
+			BorderThickness="2"
+			Name="MsgListbox"
+			ItemsSource="{Binding messages}">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<StackPanel>
+						<TextBlock
+							Text="{Binding text}"
+							Foreground="{Binding color}" />
+						<Image
+							MaxHeight="150"
+							MaxWidth="150"
+							HorizontalAlignment="Left"
+							Source="{Binding Image}"
+							Width="250"
+							Stretch="Uniform" />
+					</StackPanel>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+		<TextBox
+			Grid.Row="8"
+			Grid.Column="1"
+			Grid.ColumnSpan="3"
+			BorderBrush="BlueViolet"
+			BorderThickness="2"
+			Name="InputTB"
+			KeyDown="InputTB_KeyDown"/>
+		<Button
+			Background="BlueViolet"
+			Grid.Column="3"
+			Grid.Row="8"
+			HorizontalAlignment="Center"
+			Height="35"
+			Width="35"
+			Content="/"
+			HorizontalContentAlignment="Center"
+			Foreground="White"
+			Click="FileBtn_Click"/>
+		<Button
+			Background="BlueViolet"
+			Grid.Column="3"
+			Grid.Row="8"
+			HorizontalAlignment="Right"
+			Height="35"
+			Width="35"
+			Margin="0,0,20,0"
+			Content=">"
+			HorizontalContentAlignment="Center"
+			Foreground="White"
+			Click="SendBtn_Click"/>
+
+
+
+	</Grid>
+</Window>
